@@ -135,7 +135,7 @@ export function UnlockBanner() {
       {/* Desktop layout */}
       <div className="hidden lg:flex lg:h-[130px] lg:flex-row lg:items-stretch">
         {/* Left — cream block, content aligned to centered-1440 left inset */}
-        <div className="flex flex-col justify-center bg-cream px-6 py-6 lg:shrink-0 lg:grow-0 lg:basis-[max(466px,calc((100%_-_1440px)/2_+_466px))] lg:py-0 lg:pl-[max(85px,calc((100%_-_1440px)/2_+_85px))]">
+        <div className="flex flex-col justify-center bg-cream px-6 py-6 lg:shrink-0 lg:grow-0 lg:basis-[max(466px,calc((100%_-_1440px)/2_+_466px))] lg:max-xl:basis-[38%] lg:py-0 lg:pl-[max(85px,calc((100%_-_1440px)/2_+_85px))]">
           <p className="text-[20px] font-extrabold leading-[28px] tracking-[-0.01em] text-dark">
             Unlocking their full potential
           </p>
@@ -155,7 +155,7 @@ export function UnlockBanner() {
         </div>
 
         {/* Right — green gradient panel with chevron, bleeds to the right edge */}
-        <div className="relative flex flex-1 items-center justify-center gap-4 bg-[linear-gradient(134.4deg,#30be2d_37.31%,#165815_96.77%)] px-6 py-8 lg:py-0 lg:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,44px_50%)]">
+        <div className="relative flex flex-1 items-center justify-center gap-4 bg-[linear-gradient(134.4deg,#30be2d_37.31%,#165815_96.77%)] px-6 py-8 lg:max-xl:pl-12 lg:py-0 lg:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,44px_50%)]">
           <span className="title-italic text-[62px] leading-[65px] tracking-[-0.01em] text-cream">
             +1000
           </span>
