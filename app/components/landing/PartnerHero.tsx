@@ -1,3 +1,4 @@
+import {SogilityGoLogo} from '../SogilityGoLogo';
 import {getPartnerAudienceCopy, type PartnerData} from '~/data/partners';
 
 const DEFAULT_HERO_POSTER = '/landing/hero-1920.webp';
@@ -24,10 +25,8 @@ function CoBrand({partner}: {partner: PartnerData}) {
             fetchPriority="high"
           />
         </div>
-        <span className="whitespace-nowrap text-sm font-extrabold tracking-[0.12em] text-white">
-          × SOGILITY
-          <span className="ml-1 rounded-full bg-sogility px-2 py-0.5">GO</span>
-        </span>
+        <span className="text-sm font-extrabold text-white">×</span>
+        <SogilityGoLogo background="dark" width={168} />
       </div>
     );
   }
@@ -38,20 +37,13 @@ function CoBrand({partner}: {partner: PartnerData}) {
           <img
             src={partner.logo}
             alt={partner.logoAlt}
-            className="max-h-11 max-w-[136px] object-contain lg:max-h-14 lg:max-w-[168px]"
+            className="max-h-11 max-w-[min(40%,136px)] object-contain lg:max-h-14 lg:max-w-[168px]"
             fetchPriority="high"
           />
           <span className="text-lg font-light text-white/40">×</span>
         </>
       )}
-      <span className="flex items-center gap-1.5">
-        <span className="text-sm font-extrabold tracking-[0.2em] text-cream lg:text-base">
-          SOGILITY
-        </span>
-        <span className="rounded-full bg-sogility px-2 py-0.5 text-[11px] font-extrabold text-white lg:text-xs">
-          GO
-        </span>
-      </span>
+      <SogilityGoLogo background="dark" width={168} />
     </div>
   );
 }

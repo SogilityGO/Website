@@ -1,3 +1,4 @@
+import {SogilityGoLogo} from '../SogilityGoLogo';
 import {Link, useMatches, useRouteLoaderData} from 'react-router';
 
 type PartnerBanner = {bannerMode?: 'hide' | 'replace'; bannerText?: string};
@@ -54,15 +55,10 @@ export function LandingHeader() {
         <div className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-center px-5 lg:h-[88px]">
           <Link
             to="/"
-            className="flex items-center gap-2 text-cream"
+            className="flex min-w-0 max-w-full items-center"
             aria-label="SogilityGO home"
           >
-            <span className="text-xl font-extrabold tracking-[0.2em]">
-              SOGILITY
-            </span>
-            <span className="rounded-full bg-sogility px-2 py-0.5 text-sm font-extrabold text-white">
-              GO
-            </span>
+            <SogilityGoLogo background="dark" />
           </Link>
         </div>
       </header>

@@ -1,3 +1,4 @@
+import {SogilityGoLogo} from '../SogilityGoLogo';
 import {useState} from 'react';
 import {Container} from './ui';
 
@@ -21,9 +22,9 @@ const TERMS_URL = 'https://www.sogilitygo.com/policies/terms-of-service';
 
 export function LandingFooter() {
   return (
-    <footer className="bg-sogility text-black">
+    <footer className="bg-[#f7f6ef] text-black">
       <Container className="py-12 lg:py-14">
-        <Logo />
+        <SogilityGoLogo background="light" />
 
         <div className="mt-8 flex flex-col gap-10 lg:mt-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           {/* Left — tagline + socials */}
@@ -107,17 +108,6 @@ export function LandingFooter() {
         </div>
       </Container>
     </footer>
-  );
-}
-
-function Logo() {
-  return (
-    <div className="flex items-center gap-2 text-black">
-      <span className="text-xl font-extrabold tracking-[0.2em]">SOGILITY</span>
-      <span className="rounded-full bg-black px-2 py-0.5 text-sm font-extrabold text-white">
-        GO
-      </span>
-    </div>
   );
 }
 

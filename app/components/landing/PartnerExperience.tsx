@@ -1,3 +1,4 @@
+import {SogilityGoLogo} from '../SogilityGoLogo';
 import {
   formatPartnerPrice,
   getPartnerDiscountPercentage,
@@ -1214,12 +1215,7 @@ export function PartnerLandingFooter() {
   return (
     <footer className="border-t border-[#dfe0d9] bg-[#f7f6ef] py-8 text-[#202333] lg:py-10">
       <div className={WRAP}>
-        <div className="flex items-center gap-2">
-          <span className="text-xl font-black tracking-[0.2em]">SOGILITY</span>
-          <span className="rounded-full bg-sogility px-2 py-0.5 text-sm font-black text-white">
-            GO
-          </span>
-        </div>
+        <SogilityGoLogo background="light" />
         <div className="mt-6 grid gap-3 min-[1025px]:gap-9 min-[1025px]:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
           <div>
             <p className="max-w-[360px] text-[17px] leading-[1.65] text-[#515562]">
