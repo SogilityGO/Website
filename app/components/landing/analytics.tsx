@@ -17,12 +17,13 @@ import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 // GA4 properties tracked on this page. G-NKRXX9ER4G = added per Sogility request
 // (Josh, 1 Jul 2026).
 //
-// G-Z5TKEJ2070 is correct — do not "fix" it to G-Z5TKEJ2G70. The Shopify Google
-// channel's storefront config lists G-Z5TKEJ2G70, but googletagmanager 404s that
-// id while it serves the full library for G-Z5TKEJ2070 (checked 17 Jul 2026).
-// Loading a 404 id as the first loader kills gtag entirely — GA4 and Google Ads
-// both stop firing.
+// Keep G-Z5TKEJ2070 as the gtag/js loader: that id returns 200 and serves the
+// library. The real SogilityGO stream is G-Z5TKEJ2G70 (letter G). Loading
+// G-Z5TKEJ2G70 as gtag/js still 404s (checked 30 Dec 2026) and would stop GA4
+// and Google Ads. Configure G-Z5TKEJ2G70 after the loader so page_view and
+// later events also reach that stream. Keep the existing configs.
 const GA4_IDS = ['G-Z5TKEJ2070', 'G-NKRXX9ER4G'];
+const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
 /**
  * Google Ads (Invisibly, Jul 2026). Deliberately shares the single gtag.js loader
  * below: their instructions say "don't add more than one Google tag to each page",
@@ -88,6 +89,10 @@ export function Analytics() {
           linker: {domains: LINKER_DOMAINS},
         });
       }
+      // Real SogilityGO stream. Config only: do not load gtag/js for this id.
+      w.gtag('config', GA4_SOGILITYGO_STREAM_ID, {
+        linker: {domains: LINKER_DOMAINS},
+      });
       // Google Ads — same loader, extra config (one Google tag per page).
       w.gtag('config', GOOGLE_ADS_ID);
     }

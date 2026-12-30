@@ -53,7 +53,7 @@ export function LandingFooter() {
           {/* Right — link columns + newsletter */}
           <div className="flex flex-col gap-10 lg:flex-1 lg:flex-row lg:justify-between lg:gap-12">
             <div className="flex gap-12">
-              <FooterColumn title="About SogilityGo" links={ABOUT_LINKS} />
+              <FooterColumn title="About SogilityGO" links={ABOUT_LINKS} />
               <FooterColumn title="Resources" links={RESOURCE_LINKS} />
             </div>
             <Newsletter />
@@ -157,7 +157,7 @@ function Newsletter() {
       <p className="text-[18px] font-bold italic tracking-[-0.18px]">Join today!</p>
       {sent ? (
         <p className="max-w-[311px] text-[14px] leading-[18px]">
-          Thanks — you&rsquo;re on the list! 🎉
+          Thanks, you&rsquo;re on the list! 🎉
         </p>
       ) : (
         <form onSubmit={onSubmit} className="flex flex-col gap-2">

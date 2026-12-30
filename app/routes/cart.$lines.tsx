@@ -63,7 +63,7 @@ export async function loader({request, context, params}: Route.LoaderArgs) {
   // Update cart id in cookie
   const headers = cart.setCartId(cartResult.id);
 
-  // redirect to checkout
+  // redirect to checkout, keeping GA linker ids plus campaign click ids
   if (cartResult.checkoutUrl) {
     return redirect(
       addCheckoutLinkerParams(cartResult.checkoutUrl, searchParams),

@@ -119,9 +119,11 @@ public/landing/                      Images / assets
 - **CSP** — `app/entry.server.tsx` uses a strict Content Security Policy. Any new script,
   pixel, iframe, image host, or fetch target must be added to the matching directive, or it
   will be silently blocked in the browser.
-- **GA4 property id** — `G-Z5TKEJ2070` is correct. Do **not** change it to `G-Z5TKEJ2G70`;
-  that id returns 404 from Google and stops all Google tracking (GA4 + Ads). There is a code
-  comment in `analytics.tsx` explaining this.
+- **GA4 property ids** — keep `G-Z5TKEJ2070` as the `gtag/js` loader (that id returns 200).
+  The real SogilityGO stream is `G-Z5TKEJ2G70` (letter G). Do **not** load `gtag/js` for
+  `G-Z5TKEJ2G70`; that request still 404s and would stop GA4 and Ads. Configure
+  `G-Z5TKEJ2G70` after the loader so events reach that stream. Keep `G-NKRXX9ER4G` and
+  Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx` explaining this.
 - **`reset.css`** — intentionally not imported. Re-adding the scaffold `reset.css` breaks
   the Tailwind styles.
 - **Codegen warning on build** — if the local folder path contains spaces or parentheses,
