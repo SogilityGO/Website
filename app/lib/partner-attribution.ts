@@ -86,13 +86,27 @@ export function getPartnerCartAttributes(
   return attributes;
 }
 
+const CHECKOUT_PASSTHROUGH_KEYS = [
+  '_gl',
+  '_ga',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'fbclid',
+] as const;
+
 export function addCheckoutLinkerParams(
   checkoutUrl: string,
   searchParams: URLSearchParams,
 ): string {
   const url = new URL(checkoutUrl);
 
-  for (const key of ['_gl', '_ga']) {
+  for (const key of CHECKOUT_PASSTHROUGH_KEYS) {
     const value = searchParams.get(key);
     if (value) url.searchParams.set(key, value.slice(0, 1000));
   }

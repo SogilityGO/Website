@@ -105,10 +105,10 @@ export function UnlockBanner() {
         <div className="mx-auto mt-4 flex h-[96px] w-[345px] max-w-full items-stretch overflow-hidden rounded-tr-[24px] bg-white">
           <div className="flex flex-1 flex-col items-center justify-center px-3 text-center">
             <p className="title-italic text-[36px] leading-[38px] tracking-[-0.02em] text-blue-003">
-              50-80
+              Team
             </p>
             <p className="text-[13px] leading-[16px] tracking-[-0.01em] text-blue-005">
-              Touches per player in a typical team practice
+              Reps in a typical team practice
             </p>
           </div>
           <div className="relative flex w-[178px] shrink-0 flex-col items-center justify-center text-center">
@@ -119,7 +119,7 @@ export function UnlockBanner() {
             />
             <div className="relative">
               <p className="title-italic text-[36px] leading-[38px] tracking-[-0.02em] text-cream">
-                +1000
+                Home
               </p>
               <p className="text-[13px] leading-[16px] tracking-[-0.01em] text-white">
                 In a SogilityGO session
@@ -128,7 +128,7 @@ export function UnlockBanner() {
           </div>
         </div>
         <p className="mt-4 text-[16px] leading-[22px] text-dark">
-          <span className="font-bold">4x</span> a traditional sessions
+          <span className="font-bold">More</span> than a typical team session
         </p>
       </div>
 
@@ -140,27 +140,27 @@ export function UnlockBanner() {
             Unlocking their full potential
           </p>
           <p className="text-[18px] font-bold leading-[22px] tracking-[-0.01em] text-sogility">
-            Improve training efficiency x4
+            Steady extra practice at home
           </p>
         </div>
 
         {/* Middle — 50-80 */}
         <div className="flex flex-col justify-center bg-white px-6 py-6 text-center lg:w-[219px] lg:shrink-0 lg:py-0">
           <p className="title-italic text-[36px] leading-[38px] tracking-[-0.02em] text-blue-003">
-            50-80
+            Team
           </p>
           <p className="text-[14px] leading-[18px] tracking-[-0.01em] text-blue-005">
-            Touches per player in a typical team practice
+            Reps in a typical team practice
           </p>
         </div>
 
         {/* Right — green gradient panel with chevron, bleeds to the right edge */}
         <div className="relative flex flex-1 items-center justify-center gap-4 bg-[linear-gradient(134.4deg,#30be2d_37.31%,#165815_96.77%)] px-6 py-8 lg:max-xl:pl-12 lg:py-0 lg:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,44px_50%)]">
           <span className="title-italic text-[62px] leading-[65px] tracking-[-0.01em] text-cream">
-            +1000
+            Home
           </span>
           <span className="text-[18px] leading-[22px] tracking-[-0.01em] text-white">
-            Touches in a SogilityGO session
+            Reps in a SogilityGO session
           </span>
         </div>
       </div>
@@ -249,17 +249,17 @@ export function TrainingTogether() {
               Supporting your player&rsquo;s journey
             </h2>
             <div className="mt-6 max-w-[620px] space-y-6 lg:mt-8">
-              <TrainingBullet title="Making the starting lineup" defaultOpen>
+              <TrainingBullet title="Feeling ready for tryouts" defaultOpen>
                 <p className="text-[16px] leading-[22px] text-grey">
-                  Coaches pick players who look sharper, who control the ball
-                  under pressure, whose first touch doesn&rsquo;t cost
-                  possession. That sharpness comes from repetition.
+                  Extra repetition at home can help a player feel more prepared,
+                  with cleaner control and a first touch they trust. Coaching,
+                  team practice, and games still matter.
                 </p>
                 <p className="mt-2 text-[14px] font-semibold text-sogility">
-                  Visible improvement within 6-10 weeks
+                  Steady practice builds sharper habits
                 </p>
               </TrainingBullet>
-              <TrainingBullet title="Moving up a division">
+              <TrainingBullet title="Taking on a tougher level">
                 <p className="text-[16px] leading-[22px] text-grey">
                   The jump between levels is almost always a question of
                   technical quality under pressure.
@@ -338,24 +338,24 @@ const JOURNEY_STEPS = [
     badge: '/landing/journey/badge-trophy.svg',
     week: 'WEEK 4',
     title: 'Form habits',
-    stat: '+20%',
-    desc: 'Average accuracy gain',
+    stat: 'Gain',
+    desc: 'Accuracy grows with steady reps',
   },
   {
     img: '/landing/journey/get-noticed.webp',
     badge: '/landing/journey/clipboard.svg',
     week: 'WEEK 8',
-    title: 'Get noticed',
-    stat: '600+',
-    desc: 'Touches up per session. First touch visibly sharper at practice.',
+    title: "Showing what you've practiced",
+    stat: 'More',
+    desc: 'Extra reps at home. First touch can feel sharper at practice.',
   },
   {
     img: '/landing/journey/j4.webp',
     badge: '/landing/journey/clipboard.svg',
     week: 'WEEK 10',
     title: 'Continue growth',
-    stat: 'x4',
-    desc: 'Extra work is now measurable and visible',
+    stat: 'Keep',
+    desc: 'Keep the extra work going with the app',
   },
 ];
 
@@ -1507,7 +1507,7 @@ export function StartTraining({
           {[
             ['14', 'Day Return Policy'],
             ['1', 'Year Warranty'],
-            ['365', 'Waterproof + Durable'],
+            ['365', 'Weather-resistant + Durable'],
           ].map(([n, label], i) => (
             <div
               key={label}
@@ -1652,7 +1652,7 @@ function StartTrainingSlider({
         {[
           ['14', 'Day Return Policy'],
           ['1', 'Year Warranty'],
-          ['365', 'Days outside Weatherproof'],
+          ['365', 'Weather-resistant'],
         ].map(([n, label], i) => (
           <div
             key={label}
@@ -1680,7 +1680,7 @@ const SETUP_STEPS = [
     rounded: true,
     step: 'Step 1',
     title: 'Place the board',
-    desc: 'Any flat surface – backyard, basement, driveway. No tools, no assembly. Takes minutes.',
+    desc: 'Any flat surface, such as a backyard, basement or driveway. No tools, no assembly. Takes minutes.',
   },
   {
     img: '/landing/setup/phone-light.webp',
@@ -1827,7 +1827,7 @@ export function OwnerMessage() {
 
           <div className="flex flex-col lg:max-w-[790px]">
             <p className="text-center text-[18px] leading-[27px] tracking-[-0.18px] text-surface lg:text-left lg:text-[19px] lg:leading-[28px]">
-              {`"I built SogilityGO because I know exactly what separates good players from elite ones: the invisible hours spent training away from the team. We created this so your child isn't just getting more touches in the backyard—they are getting the right touches, guided by pro-level technology, to build the unshakeable confidence they need on game day."`}
+              {`"I built SogilityGO because I know exactly what separates good players from elite ones: the invisible hours spent training away from the team. We created this so your child isn't just getting more touches in the backyard. They are getting the right touches, guided by pro-level technology, to build the unshakeable confidence they need on game day."`}
             </p>
 
             <div className="mt-5 flex flex-col items-center">
@@ -1923,7 +1923,7 @@ export function Faq() {
             />
             <FaqItem
               q="Do the boards need to be plugged in during use?"
-              a="No, the boards are completely wireless. They feature a long-lasting rechargeable battery, giving you the freedom to set them up anywhere—from the driveway to the backyard to the living room—without tripping over cords."
+              a="No. The rebound boards need no power. The Impact Lights are rechargeable, so you can set them up anywhere, from the driveway to the backyard to the living room, without tripping over cords."
             />
           </div>
         </div>
