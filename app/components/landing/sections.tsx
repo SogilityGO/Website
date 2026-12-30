@@ -108,7 +108,7 @@ export function UnlockBanner() {
               Team
             </p>
             <p className="text-[13px] leading-[16px] tracking-[-0.01em] text-blue-005">
-              Shared reps in a typical team practice
+              Reps in a typical team practice
             </p>
           </div>
           <div className="relative flex w-[178px] shrink-0 flex-col items-center justify-center text-center">
@@ -122,7 +122,7 @@ export function UnlockBanner() {
                 Home
               </p>
               <p className="text-[13px] leading-[16px] tracking-[-0.01em] text-white">
-                Extra reps in a SogilityGO session
+                In a SogilityGO session
               </p>
             </div>
           </div>
@@ -150,7 +150,7 @@ export function UnlockBanner() {
             Team
           </p>
           <p className="text-[14px] leading-[18px] tracking-[-0.01em] text-blue-005">
-            Shared reps in a typical team practice
+            Reps in a typical team practice
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export function UnlockBanner() {
             Home
           </span>
           <span className="text-[18px] leading-[22px] tracking-[-0.01em] text-white">
-            Extra reps in a SogilityGO session
+            Reps in a SogilityGO session
           </span>
         </div>
       </div>
