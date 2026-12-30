@@ -122,7 +122,8 @@ public/landing/                      Images / assets
 - **GA4 property ids** — keep `G-Z5TKEJ2070` as the `gtag/js` loader (that id returns 200).
   The real SogilityGO stream is `G-Z5TKEJ2G70` (letter G). Do **not** load `gtag/js` for
   `G-Z5TKEJ2G70`; that request still 404s and would stop GA4 and Ads. Configure
-  `G-Z5TKEJ2G70` after the loader so events reach that stream. Keep `G-NKRXX9ER4G` and
+  `G-Z5TKEJ2G70` after the loader and load `gtag/destination` for that id so events
+  reach that stream. Keep `G-NKRXX9ER4G` and
   Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx` explaining this.
 - **`reset.css`** — intentionally not imported. Re-adding the scaffold `reset.css` breaks
   the Tailwind styles.

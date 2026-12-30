@@ -20,8 +20,9 @@ import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 // Keep G-Z5TKEJ2070 as the gtag/js loader: that id returns 200 and serves the
 // library. The real SogilityGO stream is G-Z5TKEJ2G70 (letter G). Loading
 // G-Z5TKEJ2G70 as gtag/js still 404s (checked 30 Dec 2026) and would stop GA4
-// and Google Ads. Configure G-Z5TKEJ2G70 after the loader so page_view and
-// later events also reach that stream. Keep the existing configs.
+// and Google Ads. Configure G-Z5TKEJ2G70 after the loader, then load
+// gtag/destination for that id (returns 200) so page_view and later events
+// also reach that stream. Keep the existing configs.
 const GA4_IDS = ['G-Z5TKEJ2070', 'G-NKRXX9ER4G'];
 const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
 /**
@@ -93,6 +94,12 @@ export function Analytics() {
       w.gtag('config', GA4_SOGILITYGO_STREAM_ID, {
         linker: {domains: LINKER_DOMAINS},
       });
+      // gtag/js 404s for this id, so load the destination script Google falls
+      // back to. That lets queued hits flush to G-Z5TKEJ2G70.
+      const dest = document.createElement('script');
+      dest.async = true;
+      dest.src = `https://www.googletagmanager.com/gtag/destination?id=${GA4_SOGILITYGO_STREAM_ID}`;
+      document.head.appendChild(dest);
       // Google Ads — same loader, extra config (one Google tag per page).
       w.gtag('config', GOOGLE_ADS_ID);
     }
