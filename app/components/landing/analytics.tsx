@@ -95,10 +95,16 @@ export function Analytics() {
         linker: {domains: LINKER_DOMAINS},
       });
       // gtag/js 404s for this id, so load the destination script Google falls
-      // back to. That lets queued hits flush to G-Z5TKEJ2G70.
+      // back to. The first page_view can fire before that script is ready, so
+      // send page_view to this stream once the destination loads.
       const dest = document.createElement('script');
       dest.async = true;
       dest.src = `https://www.googletagmanager.com/gtag/destination?id=${GA4_SOGILITYGO_STREAM_ID}`;
+      dest.onload = () => {
+        w.gtag?.('event', 'page_view', {
+          send_to: GA4_SOGILITYGO_STREAM_ID,
+        });
+      };
       document.head.appendChild(dest);
       // Google Ads — same loader, extra config (one Google tag per page).
       w.gtag('config', GOOGLE_ADS_ID);
