@@ -14,7 +14,14 @@ import type {
 } from 'storefrontapi.generated';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: 'Search | SogilityGO'}, {name: 'robots', content: 'noindex,follow'}];
+  return [
+    {title: 'Search | SogilityGO'},
+    {
+      name: 'description',
+      content: 'Search SogilityGO training gear, ReboundIQ setups and guides.',
+    },
+    {name: 'robots', content: 'noindex,follow'},
+  ];
 };
 
 export async function loader({request, context}: Route.LoaderArgs) {

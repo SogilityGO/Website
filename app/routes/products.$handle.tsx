@@ -16,7 +16,13 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 
 export const meta: Route.MetaFunction = ({data}) => {
   if (!data?.product) return [{title: 'Product not found | SogilityGO'}, {name: 'robots', content: 'noindex'}];
-  return pageMeta(data.product.seo?.title || data.product.title, descriptionText(data.product.seo?.description, data.product.description), `${MAIN_SITE}/products/${data.product.handle}`);
+  const image = data.product.selectedOrFirstAvailableVariant?.image?.url;
+  return pageMeta(
+    data.product.seo?.title || data.product.title,
+    descriptionText(data.product.seo?.description, data.product.description),
+    `${MAIN_SITE}/products/${data.product.handle}`,
+    image,
+  );
 };
 
 export async function loader(args: Route.LoaderArgs) {

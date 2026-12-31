@@ -10,7 +10,11 @@ import {HeaderMenu} from '~/components/Header';
 import {LandingHeader} from '~/components/landing/LandingHeader';
 import {LandingFooter} from '~/components/landing/LandingFooter';
 import {PartnerLandingFooter} from '~/components/landing/PartnerExperience';
-import {ClarityTracking, HubSpotTracking} from '~/components/landing/analytics';
+import {
+  Analytics,
+  ClarityTracking,
+  HubSpotTracking,
+} from '~/components/landing/analytics';
 import {CartMain} from '~/components/CartMain';
 import {
   SEARCH_ENDPOINT,
@@ -45,6 +49,8 @@ export function PageLayout({
       <LandingHeader />
       <main>{children}</main>
       {isPartnerPage ? <PartnerLandingFooter /> : <LandingFooter />}
+      {/* Site-wide GA4. One page_view per route, including client navigation. */}
+      <Analytics />
       {/* Site-wide HubSpot analytics (loads on every route). */}
       <HubSpotTracking />
       {/* Site-wide Microsoft Clarity session analytics. */}

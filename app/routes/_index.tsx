@@ -18,7 +18,6 @@ import {
   type CheckoutMap,
   type SitewidePromotion,
 } from '~/components/landing/sections';
-import {Analytics} from '~/components/landing/analytics';
 import {StickyMobileCTA} from '~/components/landing/StickyCTA';
 
 export const meta: Route.MetaFunction = () => pageMeta(
@@ -169,7 +168,6 @@ export default function Homepage() {
   const {checkout, promotion} = useLoaderData<typeof loader>();
   return (
     <>
-      <Analytics />
       <Hero />
       <UnlockBanner />
       {/* Mobile order: Training together → Player journey → Trusted by (logos).
