@@ -96,7 +96,7 @@ code must exist and be active under **Discounts**. Read in `app/routes/partners.
 
 ## Analytics & tracking
 
-`app/components/landing/analytics.tsx` loads GA4, Google Ads, Meta Pixel, Yahoo, and HubSpot.
+`app/components/landing/analytics.tsx` loads GA4, Google Ads, Meta Pixel, and HubSpot.
 **Every third-party domain must be allow-listed in the Content Security Policy** in
 `app/entry.server.tsx`, otherwise the browser silently blocks it.
 
@@ -108,7 +108,7 @@ app/routes/partners.$handle.tsx      Partner pages (dynamic, metaobject-driven)
 app/routes/cart.$lines.tsx           Cart permalink + ?discount= auto-apply
 app/root.tsx                         Root loader (header, site_banner)
 app/components/landing/              All landing sections + header/footer
-app/components/landing/analytics.tsx GA4 / Google Ads / Meta / Yahoo / HubSpot
+app/components/landing/analytics.tsx GA4 / Google Ads / Meta / HubSpot
 app/entry.server.tsx                 Content Security Policy
 app/styles/tailwind.css              Design tokens (@theme)
 public/landing/                      Images / assets
@@ -129,8 +129,10 @@ public/landing/                      Images / assets
   `G-Z5TKEJ2G70`. Events fired before the destination loads are queued.
   Do **not** send landing traffic to `G-NKRXX9ER4G`; that old
   Parents Landing Page stream is in the same GA4 property and double-counts visits.
-  Keep Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx`
-  explaining this.
+  Keep Google Ads `AW-18109223824` and its conversion events unchanged.
+  Yahoo Dot `10220772` and the `s.yimg.com` / `sp.analytics.yahoo.com` pixel
+  were removed on 31 Dec 2026. There is a code comment in `analytics.tsx`
+  explaining the GA4 ids.
 - **`reset.css`** — intentionally not imported. Re-adding the scaffold `reset.css` breaks
   the Tailwind styles.
 - **Codegen warning on build** — if the local folder path contains spaces or parentheses,

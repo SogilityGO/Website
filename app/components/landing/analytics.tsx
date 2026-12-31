@@ -3,7 +3,7 @@ import {useEffect} from 'react';
 import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 
 /**
- * GA4 + Google Ads + Meta Pixel + Yahoo dot pixel for the landing pages.
+ * GA4 + Google Ads + Meta Pixel for the landing pages.
  *
  * The GA4/Meta IDs are the SAME accounts the main store uses (pulled from the
  * Shopify Google & YouTube / Facebook & Instagram channels). The Shopify channel
@@ -33,13 +33,6 @@ const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
  * second loader.
  */
 const GOOGLE_ADS_ID = 'AW-18109223824';
-/**
- * Yahoo dot pixel (Invisibly, Jul 2026). Enhanced matching is NOT in use, so the
- * he/hph placeholders stay exactly as Yahoo supplied them — confirmed by Payton
- * (16 Jul 2026): they don't interfere unless real values are passed.
- */
-const YAHOO_PROJECT_ID = '10000';
-const YAHOO_PIXEL_ID = '10220772';
 const META_PIXEL_ID = '1654787059166470';
 const CLARITY_PROJECT_ID = 'wp2szjohzu';
 const LINKER_DOMAINS = [
@@ -48,14 +41,11 @@ const LINKER_DOMAINS = [
   'sogilitygo.com',
 ];
 
-type YahooBeacon = {ywa: {I13N: {fireBeacon: (payload: unknown[]) => void}}};
 type ClarityFunction = ((...args: unknown[]) => void) & {q?: unknown[][]};
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
-  dotq?: unknown[];
-  YAHOO?: YahooBeacon;
   fbq?: ((...args: unknown[]) => void) & {
     callMethod?: (...args: unknown[]) => void;
     queue?: unknown[];
@@ -136,40 +126,6 @@ export function Analytics() {
       document.head.appendChild(dest);
       // Google Ads — same loader, extra config (one Google tag per page).
       w.gtag('config', GOOGLE_ADS_ID);
-    }
-
-    // --- Yahoo dot pixel (ytc.js) ---
-    if (!w.dotq) {
-      w.dotq = [];
-      w.dotq.push({
-        projectId: YAHOO_PROJECT_ID,
-        properties: {
-          pixelId: YAHOO_PIXEL_ID,
-          he: '<email_address>',
-          hph: '<phone_number>',
-        },
-      });
-
-      const ys = document.createElement('script');
-      ys.async = true;
-      ys.src = 'https://s.yimg.com/wi/ytc.js';
-      // Yahoo's bootstrap: once ytc.js is up, flush the queue and route further
-      // pushes straight to fireBeacon.
-      ys.onload = () => {
-        try {
-          const fireBeacon = w.YAHOO!.ywa.I13N.fireBeacon;
-          const queued = w.dotq!;
-          w.dotq = [];
-          w.dotq.push = (payload: unknown) => {
-            fireBeacon([payload]);
-            return 0;
-          };
-          fireBeacon(queued);
-        } catch {
-          // pixel unavailable — non-blocking
-        }
-      };
-      document.head.appendChild(ys);
     }
 
     // --- Meta Pixel (fbevents.js) ---

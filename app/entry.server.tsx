@@ -22,8 +22,7 @@ export default async function handleRequest(
     // Third-party widgets/analytics. Affirm = monthly-payment messaging;
     // GA4 (googletagmanager/google-analytics) + Meta Pixel (facebook) +
     // Microsoft Clarity (clarity.ms) = tracking;
-    // Google Ads (googleadservices/doubleclick) + Yahoo dot pixel (yimg/yahoo)
-    // = Invisibly ad tracking.
+    // Google Ads (googleadservices/doubleclick) purchase tracking.
     scriptSrc: [
       "'self'",
       'https://cdn.shopify.com',
@@ -32,7 +31,6 @@ export default async function handleRequest(
       'https://www.googleadservices.com',
       'https://googleads.g.doubleclick.net',
       'https://connect.facebook.net',
-      'https://s.yimg.com',
       'https://*.clarity.ms',
       // HubSpot tracking code (portal 243986947). The hs-scripts loader pulls in
       // HubSpot's analytics / cookie-banner / collected-forms scripts —
@@ -61,8 +59,6 @@ export default async function handleRequest(
       'https://www.google.com',
       'https://connect.facebook.net',
       'https://www.facebook.com',
-      'https://sp.analytics.yahoo.com',
-      'https://s.yimg.com',
       'https://*.clarity.ms',
       // HubSpot: analytics beacons (*.hubapi.com), cookie banner, collected forms.
       'https://*.hubapi.com',
@@ -93,8 +89,6 @@ export default async function handleRequest(
       'https://www.google.com',
       'https://www.facebook.com',
       'https://connect.facebook.net',
-      'https://sp.analytics.yahoo.com',
-      'https://s.yimg.com',
       'https://*.clarity.ms',
       // HubSpot tracking pixel (track.hubspot.com) + banner/forms images.
       'https://*.hubspot.com',
