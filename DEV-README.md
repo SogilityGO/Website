@@ -119,11 +119,14 @@ public/landing/                      Images / assets
 - **CSP** — `app/entry.server.tsx` uses a strict Content Security Policy. Any new script,
   pixel, iframe, image host, or fetch target must be added to the matching directive, or it
   will be silently blocked in the browser.
-- **GA4 property ids** — keep `G-Z5TKEJ2070` as the `gtag/js` loader (that id returns 200).
-  The real SogilityGO stream is `G-Z5TKEJ2G70` (letter G). Do **not** load `gtag/js` for
-  `G-Z5TKEJ2G70`; that request still 404s and would stop GA4 and Ads. Configure
-  `G-Z5TKEJ2G70` after the loader and load `gtag/destination` for that id so events
-  reach that stream. Each GA4 event is also sent once to `G-Z5TKEJ2G70`.
+- **GA4 property ids** — `G-Z5TKEJ2G70` is the only GA4 destination. Do **not** load,
+  configure, or send hits to the misspelled id `G-Z5TKEJ2070`.
+  `gtag/js?id=G-Z5TKEJ2G70` still returns 404 (checked 31 Dec 2026), and `gtag/js`
+  with no id returns an empty container. The shared Google tag library is loaded with
+  Google Ads `AW-18109223824`, then `G-Z5TKEJ2G70` is configured and
+  `gtag/destination` for that id sends `page_view` once. Events fired before that
+  destination loads, including `partner_page_view`, are queued and sent once.
+  Later events such as `begin_checkout` use that config and are not copied again.
   Do **not** send landing traffic to `G-NKRXX9ER4G`; that old
   Parents Landing Page stream is in the same GA4 property and double-counts visits.
   Keep Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx`
