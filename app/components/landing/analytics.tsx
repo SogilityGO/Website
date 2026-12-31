@@ -18,14 +18,13 @@ import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 // (old Parents Landing Page stream). That stream is in the same GA4 property
 // as G-Z5TKEJ2G70, so keeping both double-counts visits (Josh, 30 Dec 2026).
 //
-// Keep G-Z5TKEJ2070 as the gtag/js loader: that id returns 200 and serves the
-// library. The real SogilityGO stream is G-Z5TKEJ2G70 (letter G). Loading
-// G-Z5TKEJ2G70 as gtag/js still 404s (checked 30 Dec 2026) and would stop GA4
-// and Google Ads. Configure G-Z5TKEJ2G70 after the loader, then load
-// gtag/destination for that id (returns 200). Custom events such as
-// partner_page_view do not reliably fan out to that stream, so each GA4 event
-// is also sent once to G-Z5TKEJ2G70 after the destination loads.
-const GA4_IDS = ['G-Z5TKEJ2070'];
+// G-Z5TKEJ2070 is a misspelled id. Do not load, configure, or send hits to it.
+// The only GA4 destination is G-Z5TKEJ2G70. gtag/js?id=G-Z5TKEJ2G70 still
+// returns 404 (checked 31 Dec 2026), and a bare gtag/js request returns an
+// empty container, so the shared Google tag library is loaded with the Google
+// Ads id. That loader does not configure GA4. G-Z5TKEJ2G70 is configured next,
+// then gtag/destination for that id sends page_view once. Events fired before
+// that destination loads are queued and sent once. Later events use the config.
 const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
 /**
  * Google Ads (Invisibly, Jul 2026). Deliberately shares the single gtag.js loader
@@ -77,7 +76,9 @@ export function Analytics() {
     if (!w.gtag) {
       const s = document.createElement('script');
       s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_IDS[0]}`;
+      // gtag/js for G-Z5TKEJ2G70 404s. Load the shared Google tag library with
+      // the Ads id so GA4 and Ads still initialize, without requesting 2070.
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`;
       document.head.appendChild(s);
 
       w.dataLayer = w.dataLayer || [];
@@ -87,47 +88,28 @@ export function Analytics() {
         w.dataLayer!.push(arguments);
       };
       let mainStreamReady = false;
-      const queuedMainEvents: Array<[string, Record<string, unknown>]> = [];
-
-      const sendToMainStream = (
-        eventName: string,
-        params: Record<string, unknown>,
-      ) => {
-        const payload = {...params, send_to: GA4_SOGILITYGO_STREAM_ID};
-        if (mainStreamReady) rawGtag('event', eventName, payload);
-        else queuedMainEvents.push([eventName, payload]);
-      };
-
+      const queuedEvents: Array<[string, Record<string, unknown>]> = [];
       w.gtag = (...args: unknown[]) => {
         rawGtag(...args);
         const [command, eventName, eventParams] = args;
-        const params =
-          eventParams && typeof eventParams === 'object'
-            ? (eventParams as Record<string, unknown>)
-            : {};
         if (
+          !mainStreamReady &&
           command === 'event' &&
-          typeof eventName === 'string' &&
-          params.send_to !== GA4_SOGILITYGO_STREAM_ID
+          typeof eventName === 'string'
         ) {
-          sendToMainStream(eventName, params);
+          const params =
+            eventParams && typeof eventParams === 'object'
+              ? (eventParams as Record<string, unknown>)
+              : {};
+          queuedEvents.push([eventName, params]);
         }
       };
       w.gtag('js', new Date());
-      for (const id of GA4_IDS) {
-        w.gtag('config', id, {
-          // pass the GA client id across to the Shopify checkout domain
-          linker: {domains: LINKER_DOMAINS},
-        });
-      }
-      // Real SogilityGO stream. Config only: do not load gtag/js for this id.
-      // send_page_view false so the destination load sends page_view once.
+      // Only GA4 destination. send_page_view false so destination load sends it once.
       w.gtag('config', GA4_SOGILITYGO_STREAM_ID, {
         linker: {domains: LINKER_DOMAINS},
         send_page_view: false,
       });
-      // gtag/js 404s for this id, so load the destination script Google falls
-      // back to. Flush page_view and any events queued before it was ready.
       const dest = document.createElement('script');
       dest.async = true;
       dest.src = `https://www.googletagmanager.com/gtag/destination?id=${GA4_SOGILITYGO_STREAM_ID}`;
@@ -136,10 +118,15 @@ export function Analytics() {
         rawGtag('event', 'page_view', {
           send_to: GA4_SOGILITYGO_STREAM_ID,
         });
-        for (const [eventName, params] of queuedMainEvents) {
-          rawGtag('event', eventName, params);
+        // Custom events fired before the destination loaded, such as
+        // partner_page_view, are sent once when the destination finishes loading.
+        for (const [eventName, params] of queuedEvents) {
+          rawGtag('event', eventName, {
+            ...params,
+            send_to: GA4_SOGILITYGO_STREAM_ID,
+          });
         }
-        queuedMainEvents.length = 0;
+        queuedEvents.length = 0;
       };
       document.head.appendChild(dest);
       // Google Ads — same loader, extra config (one Google tag per page).
