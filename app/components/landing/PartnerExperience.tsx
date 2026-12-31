@@ -9,7 +9,7 @@ import {useSearchParams} from 'react-router';
 import {getPartnerAudienceCopy, type PartnerData} from '~/data/partners';
 import {buildPartnerCheckoutHref} from '~/lib/partner-attribution';
 import type {CheckoutMap} from './sections';
-import {trackBeginCheckout} from './analytics';
+import {trackBeginCheckoutAndContinue} from './analytics';
 import {ProductImagePreview} from './ProductImagePreview';
 
 const WRAP = 'mx-auto w-[calc(100%-2rem)] max-w-[1180px]';
@@ -446,8 +446,8 @@ function CheckoutButton({
     <a
       href={href}
       {...(!item ? {target: '_blank', rel: 'noreferrer'} : {})}
-      onClick={() =>
-        trackBeginCheckout({
+      onClick={(event) =>
+        trackBeginCheckoutAndContinue(event, {
           tierName: tier.name,
           valueUSD: currentPriceCents / 100,
           variantId: item?.variantId,
@@ -528,9 +528,9 @@ function PartnerPricing({
                 aria-disabled={soldOut || undefined}
                 aria-label={`${soldOut ? 'Sold out:' : audience.claimOffer + ' on'} ReboundIQ ${tier.name}`}
                 {...(!item ? {target: '_blank', rel: 'noreferrer'} : {})}
-                onClick={() => {
+                onClick={(event) => {
                   if (!soldOut)
-                    trackBeginCheckout({
+                    trackBeginCheckoutAndContinue(event, {
                       tierName: tier.name,
                       valueUSD: memberPriceCents / 100,
                       variantId: item?.variantId,
