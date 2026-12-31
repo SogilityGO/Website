@@ -93,6 +93,7 @@ export function Analytics() {
             rawGtag('event', eventName, {
               ...params,
               send_to: GA4_SOGILITYGO_STREAM_ID,
+              transport_type: 'beacon',
             });
           } else {
             queuedEvents.push([eventName, params]);
@@ -112,6 +113,7 @@ export function Analytics() {
         mainStreamReady = true;
         rawGtag('event', 'page_view', {
           send_to: GA4_SOGILITYGO_STREAM_ID,
+          transport_type: 'beacon',
         });
         // Custom events fired before the destination loaded, such as
         // partner_page_view, are sent once when the destination finishes loading.
@@ -119,6 +121,7 @@ export function Analytics() {
           rawGtag('event', eventName, {
             ...params,
             send_to: GA4_SOGILITYGO_STREAM_ID,
+            transport_type: 'beacon',
           });
         }
         queuedEvents.length = 0;
@@ -335,4 +338,39 @@ export function trackBeginCheckout(params: {
     num_items: 1,
     ...partnerProperties,
   });
+}
+
+/**
+ * Buy links navigate away immediately, which can cancel the GA4 hit.
+ * Hold same-tab checkout navigation briefly so begin_checkout can send.
+ */
+export function trackBeginCheckoutAndContinue(
+  event: {
+    preventDefault: () => void;
+    currentTarget: HTMLAnchorElement;
+    metaKey: boolean;
+    ctrlKey: boolean;
+    shiftKey: boolean;
+    altKey: boolean;
+    button: number;
+  },
+  params: Parameters<typeof trackBeginCheckout>[0],
+) {
+  trackBeginCheckout(params);
+  if (
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    event.button !== 0 ||
+    event.currentTarget.target === '_blank'
+  ) {
+    return;
+  }
+  const href = event.currentTarget.href;
+  if (!href) return;
+  event.preventDefault();
+  window.setTimeout(() => {
+    window.location.assign(href);
+  }, 500);
 }

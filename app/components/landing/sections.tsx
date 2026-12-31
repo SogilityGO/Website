@@ -1,7 +1,7 @@
 import {type ReactNode, useEffect, useRef, useState} from 'react';
 import {Container, Eyebrow, SectionTitle, Placeholder} from './ui';
 import {AffirmLoader, AffirmMessage} from './affirm';
-import {trackBeginCheckout} from './analytics';
+import {trackBeginCheckoutAndContinue} from './analytics';
 
 const TRUSTED_LOGOS = [
   {src: '/landing/logos/p1.webp', alt: 'Partner club'},
@@ -1404,8 +1404,8 @@ function BuyButton({
     <a
       href={href}
       {...(external ? {target: '_blank', rel: 'noreferrer'} : {})}
-      onClick={() =>
-        trackBeginCheckout({
+      onClick={(event) =>
+        trackBeginCheckoutAndContinue(event, {
           tierName: tier.name,
           valueUSD: currentPriceCents / 100,
           variantId: c?.variantId,
