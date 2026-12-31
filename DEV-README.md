@@ -123,8 +123,10 @@ public/landing/                      Images / assets
   The real SogilityGO stream is `G-Z5TKEJ2G70` (letter G). Do **not** load `gtag/js` for
   `G-Z5TKEJ2G70`; that request still 404s and would stop GA4 and Ads. Configure
   `G-Z5TKEJ2G70` after the loader and load `gtag/destination` for that id so events
-  reach that stream. Keep `G-NKRXX9ER4G` and
-  Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx` explaining this.
+  reach that stream. Do **not** send landing traffic to `G-NKRXX9ER4G`; that old
+  Parents Landing Page stream is in the same GA4 property and double-counts visits.
+  Keep Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx`
+  explaining this.
 - **`reset.css`** — intentionally not imported. Re-adding the scaffold `reset.css` breaks
   the Tailwind styles.
 - **Codegen warning on build** — if the local folder path contains spaces or parentheses,

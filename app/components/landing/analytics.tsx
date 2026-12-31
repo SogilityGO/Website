@@ -14,16 +14,17 @@ import {getPartnerEventAttribution} from '~/lib/partner-attribution';
  * without that they are silently blocked.
  * Cross-domain linker passes the GA client id to the checkout on www.sogilitygo.com.
  */
-// GA4 properties tracked on this page. G-NKRXX9ER4G = added per Sogility request
-// (Josh, 1 Jul 2026).
+// GA4 on this page. Do not send my.sogilitygo.com hits to G-NKRXX9ER4G
+// (old Parents Landing Page stream). That stream is in the same GA4 property
+// as G-Z5TKEJ2G70, so keeping both double-counts visits (Josh, 30 Dec 2026).
 //
 // Keep G-Z5TKEJ2070 as the gtag/js loader: that id returns 200 and serves the
 // library. The real SogilityGO stream is G-Z5TKEJ2G70 (letter G). Loading
 // G-Z5TKEJ2G70 as gtag/js still 404s (checked 30 Dec 2026) and would stop GA4
 // and Google Ads. Configure G-Z5TKEJ2G70 after the loader, then load
 // gtag/destination for that id (returns 200) so page_view and later events
-// also reach that stream. Keep the existing configs.
-const GA4_IDS = ['G-Z5TKEJ2070', 'G-NKRXX9ER4G'];
+// also reach that stream.
+const GA4_IDS = ['G-Z5TKEJ2070'];
 const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
 /**
  * Google Ads (Invisibly, Jul 2026). Deliberately shares the single gtag.js loader
