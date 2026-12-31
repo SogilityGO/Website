@@ -23,8 +23,8 @@ import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 // returns 404 (checked 31 Dec 2026), and a bare gtag/js request returns an
 // empty container, so the shared Google tag library is loaded with the Google
 // Ads id. That loader does not configure GA4. G-Z5TKEJ2G70 is configured next,
-// then gtag/destination for that id sends page_view once. Events fired before
-// that destination loads are queued and sent once. Later events use the config.
+// then gtag/destination for that id sends page_view once. Other GA4 events are
+// sent once to G-Z5TKEJ2G70, queued if the destination is not ready yet.
 const GA4_SOGILITYGO_STREAM_ID = 'G-Z5TKEJ2G70';
 /**
  * Google Ads (Invisibly, Jul 2026). Deliberately shares the single gtag.js loader
@@ -92,16 +92,21 @@ export function Analytics() {
       w.gtag = (...args: unknown[]) => {
         rawGtag(...args);
         const [command, eventName, eventParams] = args;
-        if (
-          !mainStreamReady &&
-          command === 'event' &&
-          typeof eventName === 'string'
-        ) {
+        if (command === 'event' && typeof eventName === 'string') {
           const params =
             eventParams && typeof eventParams === 'object'
               ? (eventParams as Record<string, unknown>)
               : {};
-          queuedEvents.push([eventName, params]);
+          // The Ads loader does not deliver later events to G-Z5TKEJ2G70.
+          // Send each GA4 event once, after the destination is ready.
+          if (mainStreamReady) {
+            rawGtag('event', eventName, {
+              ...params,
+              send_to: GA4_SOGILITYGO_STREAM_ID,
+            });
+          } else {
+            queuedEvents.push([eventName, params]);
+          }
         }
       };
       w.gtag('js', new Date());

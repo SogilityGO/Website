@@ -124,9 +124,9 @@ public/landing/                      Images / assets
   `gtag/js?id=G-Z5TKEJ2G70` still returns 404 (checked 31 Dec 2026), and `gtag/js`
   with no id returns an empty container. The shared Google tag library is loaded with
   Google Ads `AW-18109223824`, then `G-Z5TKEJ2G70` is configured and
-  `gtag/destination` for that id sends `page_view` once. Events fired before that
-  destination loads, including `partner_page_view`, are queued and sent once.
-  Later events such as `begin_checkout` use that config and are not copied again.
+  `gtag/destination` for that id sends `page_view` once. Other GA4 events,
+  including `partner_page_view` and `begin_checkout`, are sent once to
+  `G-Z5TKEJ2G70`. Events fired before the destination loads are queued.
   Do **not** send landing traffic to `G-NKRXX9ER4G`; that old
   Parents Landing Page stream is in the same GA4 property and double-counts visits.
   Keep Google Ads `AW-18109223824`. There is a code comment in `analytics.tsx`
