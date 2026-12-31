@@ -127,8 +127,8 @@ public/landing/                      Images / assets
   `gtag/destination` for that id sends `page_view` once. Other GA4 events,
   including `partner_page_view` and `begin_checkout`, are sent once to
   `G-Z5TKEJ2G70`. Events fired before the destination loads are queued.
-  Checkout links wait briefly so the `begin_checkout` beacon can leave
-  before navigation.
+  Checkout links wait about 1.5 seconds so the `begin_checkout` beacon can
+  leave before navigation.
   Do **not** send landing traffic to `G-NKRXX9ER4G`; that old
   Parents Landing Page stream is in the same GA4 property and double-counts visits.
   Keep Google Ads `AW-18109223824` and its conversion events unchanged.

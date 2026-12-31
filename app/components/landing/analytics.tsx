@@ -372,5 +372,5 @@ export function trackBeginCheckoutAndContinue(
   event.preventDefault();
   window.setTimeout(() => {
     window.location.assign(href);
-  }, 500);
+  }, 1500);
 }
