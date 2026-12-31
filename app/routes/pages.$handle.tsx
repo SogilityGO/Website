@@ -1,14 +1,40 @@
 import {MAIN_SITE, pageMeta, descriptionText} from '~/lib/seo';
-import {data, redirect, useLoaderData} from 'react-router';
+import {redirect, useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
-import {
-  JAN6_SWITCH_MS,
-  offerClock,
-  rewriteGiftGuide,
-  rewriteRepsPage,
-  secondsUntilStorefrontBoundary,
-} from '~/lib/storefront-offer';
+
+/**
+ * Shopify pages whose body depends on the www theme. my. renders those bodies
+ * without that stylesheet, so these handles 301 to the same www path.
+ * support, why-sogilitygo, data-sharing-opt-out, and the wishlist pages stay on my.
+ */
+const WWW_THEME_PAGE_HANDLES = new Set([
+  'contact',
+  'get-started',
+  'membership',
+  'about-us',
+  'our-boards',
+  'our-lights',
+  'our-app',
+  'partnerships',
+  'partners-contact',
+  'sales-contact',
+  'affiliates-contact',
+  'influencers-contact',
+  'training',
+  'activation-waiver',
+  'meet-sogilitygo',
+  'at-home-soccer-training',
+  'reboundiq-giveaway',
+  'affiliate-program',
+  'reboundiq-training',
+  'baseline-progress',
+  '20-minute-training',
+  'sat-soccer',
+  'reps-before-the-moment',
+  'performance-partner-program',
+  'holiday-gift-guide',
+]);
 
 export const meta: Route.MetaFunction = ({data}) => {
   if (!data?.page) return [{title: 'Page not found | SogilityGO'}, {name: 'robots', content: 'noindex'}];
@@ -21,12 +47,8 @@ export async function loader(args: Route.LoaderArgs) {
 
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
-  if (criticalData instanceof Response) return criticalData;
 
-  return data(
-    {...deferredData, page: criticalData.page},
-    {headers: criticalData.headers},
-  );
+  return {...deferredData, ...criticalData};
 }
 
 /**
@@ -36,6 +58,14 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context, request, params}: Route.LoaderArgs) {
   if (!params.handle) {
     throw new Error('Missing page handle');
+  }
+
+  if (WWW_THEME_PAGE_HANDLES.has(params.handle)) {
+    const url = new URL(request.url);
+    throw redirect(
+      `${MAIN_SITE}/pages/${params.handle}${url.search}`,
+      301,
+    );
   }
 
   const [{page}] = await Promise.all([
@@ -53,32 +83,10 @@ async function loadCriticalData({context, request, params}: Route.LoaderArgs) {
 
   redirectIfHandleIsLocalized(request, {handle: params.handle, data: page});
 
-  const now = offerClock(request);
-  if (
-    params.handle === 'holiday-gift-guide' &&
-    now.getTime() >= JAN6_SWITCH_MS
-  ) {
-    throw redirect('/collections/all');
-  }
-
-  const body =
-    params.handle === 'holiday-gift-guide'
-      ? rewriteGiftGuide(page.body, now)
-      : params.handle === 'reps-before-the-moment'
-        ? rewriteRepsPage(page.body, now)
-        : page.body;
-
-  const cacheSeconds = Math.min(60, secondsUntilStorefrontBoundary(now));
   return {
-    page: {...page, body},
-    headers: {
-      'Cache-Control': `public, max-age=0, s-maxage=${cacheSeconds}, must-revalidate`,
-      'Oxygen-Cache-Control': `public, max-age=${cacheSeconds}`,
-    },
+    page,
   };
 }
-
-export const headers: Route.HeadersFunction = ({loaderHeaders}) => loaderHeaders;
 
 /**
  * Load data for rendering content below the fold. This data is deferred and will be
