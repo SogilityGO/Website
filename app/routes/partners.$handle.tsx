@@ -1,5 +1,5 @@
 import {pageMeta} from '~/lib/seo';
-import {useLoaderData, type LinksFunction} from 'react-router';
+import {data, useLoaderData, type LinksFunction} from 'react-router';
 import type {Route} from './+types/partners.$handle';
 import type {CheckoutMap} from '~/components/landing/sections';
 import {Analytics, PartnerAnalytics} from '~/components/landing/analytics';
@@ -13,6 +13,13 @@ import {
   getPartnerLogoOverride,
   type PartnerData,
 } from '~/data/partners';
+import {
+  applyNewYearPartnerOffer,
+  isNewYearOfferWindow,
+  resolveOfferClock,
+  secondsUntilOfferBoundary,
+} from '~/lib/partner-new-year-offer';
+import {PartnerOfferClock} from '~/components/landing/PartnerOfferClock';
 
 export const links: LinksFunction = () => [
   {
@@ -184,9 +191,10 @@ function metaobjectToPartner(
   };
 }
 
-export async function loader({context, params}: Route.LoaderArgs) {
+export async function loader({context, params, request}: Route.LoaderArgs) {
   const {storefront} = context;
   const handle = params.handle ?? '';
+  const now = resolveOfferClock(request);
 
   // Partner content: live from the `partner_page` metaobject, with the in-repo
   // seed config as a fallback so the page still renders if the metaobject is
@@ -195,6 +203,7 @@ export async function loader({context, params}: Route.LoaderArgs) {
   try {
     const result: any = await storefront.query(PARTNER_METAOBJECT_QUERY, {
       variables: {handle},
+      cache: storefront.CacheNone(),
     });
     partner = metaobjectToPartner(handle, result?.metaobject);
   } catch (error) {
@@ -204,7 +213,21 @@ export async function loader({context, params}: Route.LoaderArgs) {
   if (!partner) {
     throw new Response('Partner not found', {status: 404});
   }
-  partner = applyScheduledPartnerHolidayOffer(partner);
+  // Outside the New Year window the existing holiday schedule stays in charge.
+  // Inside it, holiday partners switch to the 30% offer and everyone else keeps
+  // the offer that was live just before the window opened.
+  if (isNewYearOfferWindow(now)) {
+    const newYearPartner = applyNewYearPartnerOffer(partner, now);
+    partner =
+      newYearPartner === partner
+        ? applyScheduledPartnerHolidayOffer(
+            partner,
+            new Date('2027-01-01T05:59:59Z'),
+          )
+        : newYearPartner;
+  } else {
+    partner = applyScheduledPartnerHolidayOffer(partner, now);
+  }
 
   // Live variant ids for the Buy buttons (same approach as the main landing).
   let checkout: CheckoutMap = {};
@@ -245,13 +268,32 @@ export async function loader({context, params}: Route.LoaderArgs) {
     console.error('Partner pricing fetch failed', error);
   }
 
-  return {partner, checkout};
+  const cacheSeconds = Math.min(60, secondsUntilOfferBoundary(now));
+  const clockOverridden =
+    new URL(request.url).searchParams.has('sgo_now') &&
+    now.toISOString() !== new Date().toISOString();
+  return data(
+    {partner, checkout, offerNow: now.toISOString()},
+    {
+      headers: {
+        'Cache-Control': clockOverridden
+          ? 'no-store'
+          : `public, max-age=0, s-maxage=${cacheSeconds}, must-revalidate`,
+        'Oxygen-Cache-Control': clockOverridden
+          ? 'no-store'
+          : `public, max-age=${cacheSeconds}`,
+      },
+    },
+  );
 }
 
+export const headers: Route.HeadersFunction = ({loaderHeaders}) => loaderHeaders;
+
 export default function PartnerPage() {
-  const {partner, checkout} = useLoaderData<typeof loader>();
+  const {partner, checkout, offerNow} = useLoaderData<typeof loader>();
   return (
     <>
+      <PartnerOfferClock offerNow={offerNow} />
       <Analytics />
       <PartnerAnalytics
         partnerHandle={partner.handle}
