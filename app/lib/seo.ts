@@ -1,5 +1,7 @@
 /** Shared storefront metadata. Campaign pricing and robots policies stay route-specific. */
 export const MAIN_SITE = 'https://www.sogilitygo.com';
+export const DEFAULT_OG_IMAGE =
+  'https://www.sogilitygo.com/cdn/shop/files/Social_Sharing_Image.jpg?v=1765460179';
 
 export const articleDescriptions: Record<string, string> = {
   'how-to-improve-your-weak-foot-in-soccer': 'Build confidence with your weaker foot through controlled first touches, passing, changing angles, and a simple 15-minute soccer practice routine.',
@@ -13,7 +15,12 @@ export function descriptionText(value: string | null | undefined, fallback: stri
   return `${text.slice(0, 157).replace(/\s+\S*$/, '')}…`;
 }
 
-export function pageMeta(title: string, description: string, canonical: string) {
+export function pageMeta(
+  title: string,
+  description: string,
+  canonical: string,
+  image = DEFAULT_OG_IMAGE,
+) {
   const brandedTitle = title.includes('SogilityGO') ? title : `${title} | SogilityGO`;
   return [
     {title: brandedTitle},
@@ -23,6 +30,8 @@ export function pageMeta(title: string, description: string, canonical: string) 
     {property: 'og:description', content: description},
     {property: 'og:url', content: canonical},
     {property: 'og:site_name', content: 'SogilityGO'},
-    {name: 'twitter:card', content: 'summary'},
+    {property: 'og:image', content: image},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:image', content: image},
   ];
 }

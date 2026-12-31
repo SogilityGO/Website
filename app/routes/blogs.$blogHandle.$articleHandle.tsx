@@ -13,9 +13,8 @@ export const meta: Route.MetaFunction = ({data, params}) => {
   const url = `${MAIN_SITE}/blogs/${params.blogHandle}/${article.handle}`;
   const description = articleDescriptions[article.handle] || descriptionText(article.seo?.description, article.contentHtml);
   return [
-    ...pageMeta(article.seo?.title || article.title, description, url),
+    ...pageMeta(article.seo?.title || article.title, description, url, article.image?.url),
     {property: 'og:type', content: 'article'},
-    ...(article.image ? [{property: 'og:image', content: article.image.url}] : []),
     {property: 'article:published_time', content: article.publishedAt},
     {'script:ld+json': {
       '@context': 'https://schema.org', '@type': 'BlogPosting',

@@ -1,5 +1,6 @@
 import {useAnalytics} from '@shopify/hydrogen';
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
+import {useLocation} from 'react-router';
 import {getPartnerEventAttribution} from '~/lib/partner-attribution';
 
 /**
@@ -59,6 +60,9 @@ type AnalyticsWindow = Window & {
 
 /** Loads GA4 + Meta Pixel once and fires the initial PageView. */
 export function Analytics() {
+  const location = useLocation();
+  const lastPath = useRef<string | null>(null);
+
   useEffect(() => {
     const w = window as AnalyticsWindow;
 
@@ -162,6 +166,21 @@ export function Analytics() {
       w.fbq!('track', 'PageView');
     }
   }, []);
+
+  useEffect(() => {
+    const path = `${location.pathname}${location.search}`;
+    if (lastPath.current === null) {
+      lastPath.current = path;
+      return;
+    }
+    if (lastPath.current === path) return;
+    lastPath.current = path;
+    const w = window as AnalyticsWindow;
+    w.gtag?.('event', 'page_view', {
+      page_path: location.pathname,
+      page_location: window.location.href,
+    });
+  }, [location.pathname, location.search]);
 
   return null;
 }

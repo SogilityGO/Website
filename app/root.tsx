@@ -191,6 +191,10 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={tailwindCss}></link>
         <link rel="stylesheet" href={appStyles}></link>
         <Meta />
+        <meta
+          property="og:image"
+          content="https://www.sogilitygo.com/cdn/shop/files/Social_Sharing_Image.jpg?v=1765460179"
+        />
         <Links />
       </head>
       <body>

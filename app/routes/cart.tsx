@@ -5,7 +5,10 @@ import {CartForm, Image, Money, useOptimisticCart} from '@shopify/hydrogen';
 import type {CartLine} from '~/components/CartLineItem';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `SogilityGO | Cart`}];
+  return [
+    {title: `SogilityGO | Cart`},
+    {name: 'description', content: 'Review your SogilityGO cart and check out.'},
+  ];
 };
 
 export const headers: HeadersFunction = ({actionHeaders}) => actionHeaders;
